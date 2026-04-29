@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Заказы</title>
+</head>
+</html>
+<h2>Список заказов</h2>
+<p>Вы вошли как: 
+    <strong>
+        {% if user.is_superuser %}Администратор
+        {% elif user.is_staff %}Менеджер
+        {% else %}Клиент{% endif %}
+    </strong>
+</p>
+
+<table border="1" style="width: 100%; text-align: left;">
+    <tr>
+        <th>ID</th>
+        <th>Клиент</th>
+        <th>Дата</th>
+        <th>Статус</th>
+        <th>Адрес</th>
+    </tr>
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.user.username }}</td>
+        <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+        <td>{{ order.get_status_display }}</td>
+        <td>{{ order.address }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">Заказов пока нет.</td>
+    </tr>
+    {% endfor %}
+</table>
